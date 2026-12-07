@@ -1,39 +1,38 @@
 import 'package:flutter/material.dart';
 
 class CustomCardTipo2 extends StatelessWidget {
-  // Propiedades inmutables (final) obligatorias en un StatelessWidget
-  final String imageURL; // Obligatoria (required en el constructor)
-  final String? nombre;  // Opcional (puede ser null, por eso lleva '?')
+  // Propiedades de la tarjeta
+  final String imageURL; // Obligatoria (required)
+  final String? nombre;  // Opcional (admite null gracias al '?')
 
   const CustomCardTipo2({super.key, required this.imageURL, this.nombre});
 
   @override
   Widget build(BuildContext context) {
     return Card(
-      // Recorta cualquier hijo (como la imagen) que sobresalga de los bordes redondeados de la Card
+      // Recorta la imagen superior para que respete el redondeo de 25px de la tarjeta
       clipBehavior: Clip.antiAlias,
-      // Define la forma y el radio de las esquinas de la tarjeta
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(25),
       ),
-      elevation: 20, // Intensidad de la sombra proyectada
+      elevation: 20, // Sombra pronunciada debajo de la tarjeta
       child: Column(
         children: [
-          // Muestra un GIF local mientras descarga la imagen de internet y hace una transición suave
+          // Carga la imagen desde internet mostrando un GIF local mientras descarga
           FadeInImage(
             image: NetworkImage(imageURL),
-            placeholder: const AssetImage('assets/jar-loading.gif'), // Debe estar declarado en pubspec.yaml
-            width: double.infinity, // Ocupa todo el ancho disponible de la tarjeta
+            placeholder: const AssetImage('assets/jar-loading.gif'), // Debe estar en pubspec.yaml
+            width: double.infinity, // Ocupa todo el ancho de la tarjeta
             height: 325,
-            fit: BoxFit.cover, // Escala la imagen para cubrir todo el espacio sin deformarse (recortando si hace falta)
-            fadeInDuration: const Duration(milliseconds: 1000), // Duración de la animación de aparición (1 seg)
+            fit: BoxFit.cover, // Rellena el alto y ancho sin deformar la foto
+            fadeInDuration: const Duration(milliseconds: 1000),
           ),
-          // Renderizado condicional: solo construye el Container si 'nombre' no es nulo
+          // Renderizado condicional: si 'nombre' es null, este Container ni siquiera se construye
           if (nombre != null)
             Container(
               padding: const EdgeInsets.only(top: 10, bottom: 10, right: 10),
               alignment: AlignmentDirectional.centerEnd, // Alinea el texto a la derecha
-              // Operador Null-Coalescing (??): si 'nombre' fuera null, mostraría 'Raza desconocida'
+              // Operador ?? (null-coalescing): si nombre fuera null, pondría el texto alternativo
               child: Text(nombre ?? 'Raza desconocida'),
             )
         ],
