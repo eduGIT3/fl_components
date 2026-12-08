@@ -54,12 +54,13 @@ class CustomTextFormField extends StatelessWidget {
         suffixIcon: suffixIcon == null ? null : Icon(suffixIcon), // Icono dentro a la derecha
         icon: icon == null ? null : Icon(icon),                   // Icono fuera a la izquierda
         // Borde exterior con esquinas asimétricas redondeadas (abajo-izquierda y arriba-derecha)
-        border: const OutlineInputBorder(
+       border: const OutlineInputBorder(
           borderRadius: BorderRadius.only(
             bottomLeft: Radius.circular(20),
             topRight: Radius.circular(20),
           ),
         ),
+        
       ),
     );
   }

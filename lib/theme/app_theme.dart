@@ -45,13 +45,13 @@ class AppTheme {
 
     // 6. Estilo global para todos los campos de texto (TextField / TextFormField)
     // OJO EXAMEN: La clase estándar en ThemeData es 'InputDecorationTheme' (sin 'Data' al final)
-    inputDecorationTheme: const InputDecorationTheme(
+   /* inputDecorationTheme: const InputDecorationTheme(
       floatingLabelStyle: TextStyle(color: primary), // Color de la etiqueta (labelText) cuando sube al enfocar el campo
       suffixIconColor: primary,                      // Color del icono interior derecho
       hintStyle: TextStyle(color: Colors.black),     // Color del texto de sugerencia (hintText)
       
       // Borde del campo cuando está habilitado pero el usuario NO está escribiendo en él
-     /* enabledBorder: OutlineInputBorder(
+      enabledBorder: OutlineInputBorder(
         borderSide: BorderSide(color: primary), // Línea del borde en color primario
         borderRadius: BorderRadius.only(
           bottomLeft: Radius.circular(20),
@@ -76,9 +76,9 @@ class AppTheme {
           topRight: Radius.circular(20),
         ),
       ),
-      */
+      
     ),
-
+*/
     // 7. Estilo global para listas desplegables (ExpansionTile)
     expansionTileTheme: const ExpansionTileThemeData(
       iconColor: Colors.black, // Color de la flecha desplegable cuando se abre
