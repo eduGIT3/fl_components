@@ -1,4 +1,5 @@
 import 'package:calculadora_eduardo/models/menu_option.dart';
+import 'package:calculadora_eduardo/screens/organiza_viaje_screen.dart';
 import 'package:calculadora_eduardo/screens/screens.dart';
 import 'package:flutter/material.dart';
 
@@ -17,6 +18,8 @@ class AppRoutes {
       MenuOption(route: 'input', icon: Icons.input_outlined, name: 'Forms: Input', screen: InputScreen()),
       MenuOption(route: 'slider', icon: Icons.abc_outlined, name: 'Slider', screen: SliderScreen()),
       MenuOption(route: 'listviewbuilder', icon: Icons.list_alt_outlined, name: 'ListViewBuilder', screen: ListviewBuilderScreen()),
+      MenuOption(route: 'prueba', icon: Icons.text_snippet_outlined, name: 'Lista prueba', screen: EspaciosScreen()),
+      MenuOption(route: 'portada', icon: Icons.text_snippet_outlined, name: 'Portada', screen: PortadaScreen()),
   ];
 
 

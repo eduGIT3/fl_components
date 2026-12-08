@@ -51,13 +51,14 @@ class AppTheme {
       hintStyle: TextStyle(color: Colors.black),     // Color del texto de sugerencia (hintText)
       
       // Borde del campo cuando está habilitado pero el usuario NO está escribiendo en él
-      enabledBorder: OutlineInputBorder(
+     /* enabledBorder: OutlineInputBorder(
         borderSide: BorderSide(color: primary), // Línea del borde en color primario
         borderRadius: BorderRadius.only(
           bottomLeft: Radius.circular(20),
           topRight: Radius.circular(20),
         ),
       ),
+      
       
       // Borde del campo cuando el usuario pulsa encima y tiene el foco activo
       focusedBorder: OutlineInputBorder(
@@ -75,6 +76,7 @@ class AppTheme {
           topRight: Radius.circular(20),
         ),
       ),
+      */
     ),
 
     // 7. Estilo global para listas desplegables (ExpansionTile)

@@ -10,6 +10,7 @@ class CustomCardTipo2 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
+      
       // Recorta la imagen superior para que respete el redondeo de 25px de la tarjeta
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(

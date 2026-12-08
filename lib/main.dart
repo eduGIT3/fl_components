@@ -15,7 +15,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Material App',
       //home: Listview2Screen(),
-      initialRoute: AppRoutes.initialRoute,
+      initialRoute: 'portada',
       routes: AppRoutes.getAppRoutes(),
       onGenerateRoute: AppRoutes.onGenerateRute,
       theme: AppTheme.lightTheme,

@@ -30,8 +30,7 @@ class _SliderScreenState extends State<SliderScreen> {
             max: 400,                      // Valor máximo permitido
             value: _sliderValue,           // Posición actual del selector
             // Operador ternario: si _sliderEnable es true, ejecuta la función; si es null, el Slider se deshabilita
-            onChanged: _sliderEnable
-                ? (value) {
+            onChanged: _sliderEnable ? (value) {
                     _sliderValue = value; // Actualiza el valor numérico según donde se arrastre
                     print(value);
                     setState(() {});      // Redibuja la pantalla para mover el selector y actualizar el Text inferior
@@ -43,13 +42,16 @@ class _SliderScreenState extends State<SliderScreen> {
           Text('$_sliderValue'),
 
           // Casilla de verificación sincronizada con _sliderEnable
-          Checkbox(
-            value: _sliderEnable,
-            onChanged: (value) {
-              // 'value ?? true' protege contra nulos (por si el checkbox tuviera estado indeterminado tristate)
-              _sliderEnable = value ?? true;
-              setState(() {}); // Redibuja para habilitar/deshabilitar el Slider y sincronizar el Switch
-            },
+          Transform.scale(
+            scale: 1.5, // 1.0 es el tamaño original (18x18 px); > 1.0 lo agranda, < 1.0 lo reduce
+            child: Checkbox(
+              value: _sliderEnable,
+              onChanged: (value) {
+                // 'value ?? true' protege contra nulos (por si el checkbox tuviera estado indeterminado tristate)
+                _sliderEnable = value ?? true;
+                setState(() {}); // Redibuja para habilitar/deshabilitar el Slider y sincronizar el Switch
+              },
+            ),
           ),
 
           // Interruptor deslizante sincronizado con la misma variable _sliderEnable que el Checkbox
